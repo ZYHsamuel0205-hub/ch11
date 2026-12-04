@@ -4,6 +4,7 @@ public class VirtualPet {
     private String name;
 
     public VirtualPet(String name) {
+      setName(name);
         hunger = 5;
         happiness = 5;
     }
@@ -48,12 +49,26 @@ public class VirtualPet {
         return name;
     }
 
-    public void feed(int hunger) {
-        hunger -= 3;
+    public void feed() {
+        setHunger(hunger - 3);
     }
 
-    public void play(int happiness, int hunger) {
-        happiness += 2;
-         hunger += 1;
+    public void play() {
+    setHappiness(happiness + 2);
+    setHunger(hunger + 1);
     }
+    
+    
+    public boolean isHappy () {
+        if (happiness >= 7 && hunger <= 4) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+    
+    
+        public String toString() {
+            return name + "(hunger " + hunger + ", " + "happiness " + happiness + ")";
+        }
 }
