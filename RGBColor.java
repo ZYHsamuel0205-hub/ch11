@@ -43,8 +43,21 @@ public class RGBColor {
 
     /** PURE: returns a NEW colour that is the opposite of this one. */
     public RGBColor inverse() {
-        return new RGBColor(255 - red, 255 - green, 255 - blue);
+        return new RGBColor(255 - red, 255 - green, 255 - blue); //!!!!!CREATES and RETURNS A COMPLETELY NEW OBJECT!!!
+       // the new object is not assigned to any reference variable
+       //this is equivalent to:
+    /*
+    RGBColor result = new RGBColor(255 - red, 255 - green, 255 - blue);
+    return result;
+    */
+    // A reference variable is not required to create an object.
+// We can return a newly created object's reference directly.
+// The caller can choose whether to store the returned reference.
     }
+    // An object itself does not need a name.
+// A reference variable stores the reference to an object.
+// new creates an object, even without a reference variable.
+    
 
     /** Returns the average of the three parts (0 to 255). */
     public int brightness() {
@@ -59,7 +72,7 @@ public class RGBColor {
     public String toHex() {
         return "#" + hexPair(red) + hexPair(green) + hexPair(blue);
     }
-    private static String hexPair(int v) {
+        private static String hexPair(int v) {
         String digits = "0123456789ABCDEF";
         return digits.substring(v / 16, v / 16 + 1) + digits.substring(v % 16, v % 16 + 1);
     }
